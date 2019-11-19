@@ -2,7 +2,11 @@ Dit is een logboek waarin ik per dag heb opgeschreven wat ik heb gedaan en gelee
 
 ## Ma 18-11
 Vandaag zijn we een nieuw vak begonnen, genaamd ‘frontend-data’. Ik ben begonnen met het schetsen van mijn concept. Mijn eerste idee gaat verder op mijn vorige visualisatie, namelijk dat je een wereldkaart met foto's hebt waar je op kunt klikken. Wanneer je op een foto klikt, zie je de foto in het groot met de titel, de plaatsnaam en een omschrijving. Als dit gelukt was wilde ik ook nog dat je door de tijd heen kunt klikken, waardoor je de foto's op de kaart ziet veranderen. 
-Later ben ik alleen verder gaan nadenken en kijken in de collectie, toen zag ik dat er ook thema's zijn. Binnen die thema's zag ik veel over Papua terugkomen, en dit land vind ik heel interessant. Ik had hier namelijk al eerder dingen over gelezen. Helaas kwam ik er wel al snel achter dat je niks met die thema's met SPARQL kan. Wel ben ik verder gaan exploreren. Zo zag ik dat Marissa naar de fotograaf keek die de foto's buiten bij het Volkenkunde Museum had gemaakt, Jimmy Nelson. Deze site en foto's zijn zó mooi, ook heeft hij foto's van volken uit Papua Nieuw-Guinea. Daarna ben ik weer in de collectie gaan kijken, en zag hier al heel veel prachtige foto's tussen staan. Een concreet concept heb ik nog niet, maar het lijkt me ook heel leuk om iets met Nieuw-Guinea te doen. 
+Later ben ik alleen verder gaan nadenken en kijken in de collectie, toen zag ik dat er ook thema's zijn. Binnen die thema's zag ik veel over Papua terugkomen, en dit land vind ik heel interessant. Ik had hier namelijk al eerder dingen over gelezen. Helaas kwam ik er wel al snel achter dat je niks met die thema's met SPARQL kan. Wel ben ik verder gaan exploreren. Zo zag ik dat Marissa naar de fotograaf keek die de foto's buiten bij het Volkenkunde Museum had gemaakt, Jimmy Nelson. Deze site en foto's zijn zó mooi, ook heeft hij foto's van volken uit Papua Nieuw-Guinea. Daarna ben ik weer in de collectie gaan kijken, en zag hier al heel veel prachtige foto's tussen staan. Ik heb mijn site gebruikt van de eerste opdracht, hier heb ik een nieuwe query ingeladen met foto's uit Papua zodat ik deze allemaal kon bekijken. 
+
+IMAGE!!
+
+Een concreet concept heb ik nog niet, maar het lijkt me ook heel leuk om iets met Nieuw-Guinea te doen. 
 
 Verder heb ik vandaag een beetje verder gewerkt in mijn code, zo heb ik geprobeerd om tekst te laten verschijnen wanneer je over een foto hovert met D3. 
 
@@ -40,3 +44,8 @@ function zoomed() {
 
 Dit zoomen gaat nu nog niet goed, want hij zoomt niet in vanaf het midden. 
 Morgen wil ik mijn repository klaarzetten en verder gaan met de zoom en tekst. 
+
+Di 19-10
+Vandaag begonnen we met een college van Danny over interactie met D3. Deze vond ik heel fijn, ik denk dat dit ook heel erg gaat helpen voor mijn eigen code. Verder ben ik verder in de collectie gaan duiken van Papua en heb ik op de site van Jimmy Nelson gekeken. Ik zag alleen dat zijn site over de volken in Nieuw-Guinea gaat, en niet over Papua (dat hoort bij Indonesië). Toen ik de query had aangepast naar Nieuw-Guinea, kwamen er helaas maar 16 foto's uit die een lat en long hebben. 
+
+Voor nu heb ik besloten om even verder te gaan op mijn oude idee, voor vrijdag wil ik gefixt hebben dat je op een foto kunt klikken en dat je dan de titel, de foto in het groot en een beschrijving ziet. Mocht ik dan mijn concept willen veranderen kan ik dit altijd nog toepassen op Nieuw-Guinea. 
