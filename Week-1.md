@@ -22,7 +22,7 @@ function handleMouseOver(data) {
 
 De text wordt nu aangemaakt, maar deze is nog niet helemaal zichtbaar (heeft waarschijnlijk met de positionering binnen de SVG te maken). De volgende stap is dat de tekst goed zichtbaar is en de titel van dat plaatje verschijnt. 
 
-Verder heb ik ook geprobeerd zoom en drag toe te voegen aan mijn kaart, maar dit gaat nu nog niet soepel. 
+Verder heb ik ook geprobeerd zoom en drag toe te voegen aan mijn kaart.
 
 ```javascript
 function zoomToMap(){
@@ -38,5 +38,5 @@ function zoomed() {
   }
 ```
 
-Hij zoomt niet in vanaf het midden. 
+Dit zoomen gaat nu nog niet goed, want hij zoomt niet in vanaf het midden. 
 Morgen wil ik mijn repository klaarzetten en verder gaan met de zoom en tekst. 
