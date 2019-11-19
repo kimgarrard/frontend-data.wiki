@@ -53,8 +53,59 @@ Vandaag begonnen we met een college van Danny over interactie met D3. Deze vond 
 
 Voor nu heb ik besloten om even verder te gaan op mijn oude idee, voor vrijdag wil ik gefixt hebben dat je op een foto kunt klikken en dat je dan de titel, de foto in het groot en een beschrijving ziet. Mocht ik dan mijn concept willen veranderen kan ik dit altijd nog toepassen op Nieuw-Guinea. 
 
+Ik ben verder gegaan met mijn code, ik wilde ervoor zorgen dat wanneer je hovert over een plaatje dat dan de titel tevoorschijn komt. Dit heb ik eerst zo geprobeerd:
+
 ```javascript
-.text(function(d) {
-     return [d.title];  
-});
+svg
+  .on("mouseover", handleMouseOver)
+  // .on("mouseout", handleMouseOut);
+}
+
+function handleMouseOver(data) {  
+  svg
+    .append("text")
+    .text(function(d) {
+      return [d.title];  
+    });
+```
+
+Dit lukte alleen niet, dus ben ik beter naar mijn code gaan kijken. Uiteindelijk kwam ik door veel console loggen erachter dat de data niet wordt meegegeven (logisch). Lennart heeft mij geholpen en uiteindelijk is het gelukt:
+
+```javascript
+function plotImages(dataImg) {
+    svg
+      .selectAll('imageDiv')
+      .data(dataImg)
+      .enter()
+      //dankzij hulp van Laurens
+      .append('image')
+        .attr("xlink:href", d => d.img)
+        .attr('class', 'images')
+        .attr('x', function(d) {
+          return projection([d.long, d.lat])[0]
+        })
+        .attr('y', function(d) {
+          return projection([d.long, d.lat])[1]
+        })
+  	.on("mouseover", d => showDetails(d))
+        .on("mouseout", hideDetails);
+  	
+return dataImg
+}
+
+function showDetails(dataDetails) {
+    detailsDiv
+      .append("p")
+        //.text('test')
+        .attr('class', 'tekst')
+        .text(dataDetails.title);
+                
+        console.log('test:', dataDetails.title)
+}
+
+function hideDetails() {  
+    detailsDiv
+      .selectAll('p')
+        .remove()
+}
 ```
