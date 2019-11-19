@@ -2,6 +2,9 @@ Dit is een logboek waarin ik per dag heb opgeschreven wat ik heb gedaan en gelee
 
 ## Ma 18-11
 Vandaag zijn we een nieuw vak begonnen, genaamd ‘frontend-data’. Ik ben begonnen met het schetsen van mijn concept. Mijn eerste idee gaat verder op mijn vorige visualisatie, namelijk dat je een wereldkaart met foto's hebt waar je op kunt klikken. Wanneer je op een foto klikt, zie je de foto in het groot met de titel, de plaatsnaam en een omschrijving. Als dit gelukt was wilde ik ook nog dat je door de tijd heen kunt klikken, waardoor je de foto's op de kaart ziet veranderen. 
+
+![ConceptSchets](https://user-images.githubusercontent.com/43337685/69148627-fd76fe80-0ad4-11ea-9968-8eca93ac0f03.jpg)
+
 Later ben ik alleen verder gaan nadenken en kijken in de collectie, toen zag ik dat er ook thema's zijn. Binnen die thema's zag ik veel over Papua terugkomen, en dit land vind ik heel interessant. Ik had hier namelijk al eerder dingen over gelezen. Helaas kwam ik er wel al snel achter dat je niks met die thema's met SPARQL kan. Wel ben ik verder gaan exploreren. Zo zag ik dat Marissa naar de fotograaf keek die de foto's buiten bij het Volkenkunde Museum had gemaakt, Jimmy Nelson. Deze site en foto's zijn zó mooi, ook heeft hij foto's van volken uit Papua Nieuw-Guinea. Daarna ben ik weer in de collectie gaan kijken, en zag hier al heel veel prachtige foto's tussen staan. Ik heb mijn site gebruikt van de eerste opdracht, hier heb ik een nieuwe query ingeladen met foto's uit Papua zodat ik deze allemaal kon bekijken. 
 
 <img width="1680" alt="PapuaSite" src="https://user-images.githubusercontent.com/43337685/69148251-29de4b00-0ad4-11ea-866d-cbc28cde3d78.png">
