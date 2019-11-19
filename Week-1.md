@@ -48,7 +48,7 @@ function zoomed() {
 Dit zoomen gaat nu nog niet goed, want hij zoomt niet in vanaf het midden. 
 Morgen wil ik mijn repository klaarzetten en verder gaan met de zoom en tekst. 
 
-## Di 19-10
+## Di 19-11
 Vandaag begonnen we met een college van Danny over interactie met D3. Deze vond ik heel fijn, ik denk dat dit ook heel erg gaat helpen voor mijn eigen code. Verder ben ik verder in de collectie gaan duiken van Papua en heb ik op de site van Jimmy Nelson gekeken. Ik zag alleen dat zijn site over de volken in Nieuw-Guinea gaat, en niet over Papua (dat hoort bij Indonesië). Toen ik de query had aangepast naar Nieuw-Guinea, kwamen er helaas maar 16 foto's uit die een lat en long hebben. 
 
 Voor nu heb ik besloten om even verder te gaan op mijn oude idee, voor vrijdag wil ik gefixt hebben dat je op een foto kunt klikken en dat je dan de titel, de foto in het groot en een beschrijving ziet. Mocht ik dan mijn concept willen veranderen kan ik dit altijd nog toepassen op Nieuw-Guinea. 
