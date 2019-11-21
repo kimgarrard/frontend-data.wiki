@@ -199,3 +199,12 @@ WHERE {
 ```
 
 /<details>
+
+Dit heb ik vervolgens in mijn code weer aangepast en ervoor gezorgd dat de plaats waar het vandaan komt (plaatsnaam en land) ook in het detailsvak komt. 
+
+```javascript
+detailsDiv
+  	.append("p")
+        .attr('class', 'DetailsTekst')
+        .text('Plaats: ' + d.placeName + ", " + d.landLabel);
+```
