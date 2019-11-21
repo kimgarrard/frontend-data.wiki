@@ -109,3 +109,36 @@ function hideDetails() {
         .remove()
 }
 ```
+
+Verder heb ik vandaag geprobeerd om niet meer in VizHub mijn code te schrijven, maar met mijn editor. Lennart had hiervoor een tip, om een [bundler](https://parceljs.org/getting_started.html) te downloaden via parcel. Ik heb mijn code via VizHub geëxporteerd en de bundler geïnstalleerd met
+
+```
+npm install -g parcel-bundler
+```
+
+Dit gaf alleen problemen, hij kon de data namelijk niet meer vinden. Hier wil ik later mee aan de slag gaan, want ik wil uiteindelijk mijn code het liefst wel in Atom schrijven. 
+
+## Do 21-11
+Vandaag ben ik begonnen met mijn code verder schrijven. Zo heb ik er nu voor gezorgd dat wanneer je over de plaatjes hovert, je naast de titel ook het plaatje groot ziet. Mijn functies voor het hoveren zien er nu als volgt uit:
+
+```javascript
+function showDetails(d) {
+    detailsDiv
+      .append("p")
+        .attr('class', 'DetailsTekst')
+        .text(d.title);
+                
+        console.log('test:', d.title)
+  
+    detailsDiv
+      .append("img")
+  	.attr('src', d.img)
+  	.attr('class', 'DetailsImg')
+}
+
+function hideDetails() {  
+    detailsDiv
+      .selectAll('p, img')
+        .remove()
+}
+```
