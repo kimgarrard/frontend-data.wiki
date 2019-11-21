@@ -198,7 +198,7 @@ WHERE {
 } GROUP BY ?lat ?long
 ```
 
-/<details>
+</details>
 
 Dit heb ik vervolgens in mijn code weer aangepast en ervoor gezorgd dat de plaats waar het vandaan komt (plaatsnaam en land) ook in het detailsvak komt. 
 
