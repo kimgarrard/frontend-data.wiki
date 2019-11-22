@@ -210,4 +210,12 @@ detailsDiv
 ```
 
 ## Vr 18-11
-Vandaag ben ik begonnen met css op mijn pagina toe te voegen. 
+Vandaag ben ik begonnen met css op mijn pagina toe te voegen. Daarna ben ik weer verder gegaan met het zoomen, maar dit lukte eerst nog niet goed. Ik heb meerdere sites bezocht en dingen geprobeerd, maar het lukte steeds niet. Uiteindelijk heb ik op de [wiki van Marissa](https://github.com/marissaverdonck/frontend-data/wiki/Interactie-uitwerking) gekeken, want haar was het wel gelukt. Hier had zij de link naar de [YouTube tutorial](https://www.youtube.com/watch?v=9ZB1EgaJnBU) van Curran geplaatst, deze heb ik bekeken en uiteindelijk ben ik eruit gekomen. 
+
+```javascript
+const g = svg.append('g');
+
+svg.call(zoom().on('zoom', () => {
+  g.attr('transform', event.transform);
+}))
+```
