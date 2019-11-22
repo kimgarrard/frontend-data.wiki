@@ -208,3 +208,6 @@ detailsDiv
         .attr('class', 'DetailsTekst')
         .text('Plaats: ' + d.placeName + ", " + d.landLabel);
 ```
+
+## Vr 18-11
+Vandaag ben ik begonnen met css op mijn pagina toe te voegen. 
