@@ -221,6 +221,7 @@ svg.call(zoom().on('zoom', () => {
 ```
 
 ## Zo 24-11
+Vandaag wilde ik even kijken of het me zou lukken om statisch foto's op de kaart weer te geven uit een bepaald jaar. Mijn endpoint werkte alleen even niet, waardoor ik een test in codepen heb gedaan. Dit is uiteindelijk gelukt:
 
 ```javascript
 let products = [
