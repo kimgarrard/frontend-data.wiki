@@ -254,3 +254,34 @@ function showNames() {
 
 showNames();
 ```
+
+# Week 2
+
+## Ma 25-11
+Vandaag ben ik verder gegaan met het filteren op jaartallen. Als eerste wilde ik ervoor zorgen dat het me lukte om in de console alleen de objecten te krijgen met een jaartal lager dan 1950. Dit was uiteindelijk gelukt:
+
+```javascript
+function filterByYear(results) {
+  results.map(result => {
+     if (result.date < 1950) {
+	console.log('test: ', result);
+     }
+  })
+}
+```
+
+Hierna wilde ik alleen dat de resultaten ook gefilterd werden, dus dat alleen deze resultaten op de kaart kwamen te staan. Hier ben ik een tijdje mee bezig geweest, tot ik bedacht dat dit eigenlijk hetzelfde werkt als de data opschonen. Ik wilde dat dit filteren eerst zou gebeuren, voordat de foto's worden geplot. Hierom heb ik dit in een losse functie gezet en deze aangeroepen in mijn main(). 
+Ik kwam er alleen niet uit hoe ik de gefilterde data moest meegeven, dit lukte steeds niet met return. Uiteindelijk had Coen mij geholpen en hij zei dat ik waarschijnlijk beter .filter kan gebruiken. 
+
+```javascript
+function filterByYear(results) {
+//Hulp van Coen
+let newArray = results.filter(result => {
+   return result.date < 1900
+})
+
+console.log('newArray: ', newArray)
+
+return newArray
+}
+```
