@@ -277,7 +277,7 @@ Ik kwam er alleen niet uit hoe ik de gefilterde data moest meegeven, dit lukte s
 function filterByYear(results) {
 //Hulp van Coen
 let newArray = results.filter(result => {
-   return result.date < 1900
+   return result.date < 1950
 })
 
 console.log('newArray: ', newArray)
