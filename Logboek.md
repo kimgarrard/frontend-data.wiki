@@ -1,5 +1,7 @@
 Dit is een logboek waarin ik per dag heb opgeschreven wat ik heb gedaan en geleerd.
 
+# Week 1
+
 ## Ma 18-11
 Vandaag zijn we een nieuw vak begonnen, genaamd ‘frontend-data’. Ik ben begonnen met het schetsen van mijn concept. Mijn eerste idee gaat verder op mijn vorige visualisatie, namelijk dat je een wereldkaart met foto's hebt waar je op kunt klikken. Wanneer je op een foto klikt, zie je de foto in het groot met de titel, de plaatsnaam en een omschrijving. Als dit gelukt was wilde ik ook nog dat je door de tijd heen kunt klikken, waardoor je de foto's op de kaart ziet veranderen. 
 
