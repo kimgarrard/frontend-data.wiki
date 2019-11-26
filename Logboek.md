@@ -285,3 +285,59 @@ console.log('newArray: ', newArray)
 return newArray
 }
 ```
+
+De volgende stap was om een dropdown te maken, hiervoor heb ik het [voorbeeld](https://beta.vizhub.com/Razpudding/4a61de4a4034423a98ae79d0135781f7?edit=files&file=index.js) van Laurens gebruikt. Dit was wel even puzzelen, omdat ik eerst moest uitzoeken hoe ik de data mee zou geven. Deze heb ik los opgeschreven. 
+
+```javascript
+const inputLabels = [
+  {
+    year: '1850 - 1900'
+  },
+  {
+    year: '1900 - 1950'
+  },
+  {
+    year: '1950 - 2000'
+  }
+];
+
+function setupInput(data, d){
+  const form = d3.select('form')
+    .append('select')
+    //.on('change', selectionChanged)
+    .selectAll('option')
+    .data(d)
+    // console.log(d)
+    .enter()
+    .append('option')
+    .attr('value', d => d.year)
+    .text(d => d.year)
+    // console.log("form",form)
+}
+```
+
+De volgende stap was om de selectionChanged functie te gebruiken, deze zorgt ervoor dat de data verandert als de optie in het dropdown menu wordt verandert. Hier ben ik heel lang mee bezig geweest, en uiteindelijk is het nog steeds niet gelukt. Het lukte wel om in mijn console een bericht te krijgen met wat er was aangepast in de opties, dus je zag bijvoorbeeld 'GELUKT' als de optie 1900 - 1950 was aangeklikt. 
+
+```javascript
+function selectionChanged() {
+//console.log('hoi ', d)
+//'this' refers to the form element!
+   console.log("Changing graph to reflect this variable", this.value)
+   let year = this.value;
+   console.log('year', year)
+
+   console.log('this', this)
+   if (year == '1900 - 1950') {
+      //console.log('GELUKT')
+      let newArray = data.filter(result => {
+	return result.date < 1900
+	})
+      }
+
+   console.log('newArray: ', newArray)
+
+   return newArray
+}
+```
+
+Wat nu alleen het probleem is is dat ik twee verschillende data moet gebruiken, namelijk de query en de inputLabels. De inputLabels kan ik in de functies gebruiken omdat deze als .data wordt meegegeven, maar de query kan ik niet gebruiken. Ik weet namelijk niet hoe ik dit mee moet geven, wanneer ik `.on('change', selectionChanged(data))` meegeef wordt deze gelijk uitgevoerd. Dat is niet de bedoeling, want dit moet pas wanneer de opties worden veranderd. 
