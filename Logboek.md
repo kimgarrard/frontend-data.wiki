@@ -356,3 +356,24 @@ function addDateRange(data){
 return data
 }
 ```
+
+Nu dit gelukt is, wil ik nog ervoor zorgen dat er een range komt te staan. Dit heb ik eerst geprobeerd op deze manier: 
+
+```javascript
+//Voeg een range van jaar toe aan de data
+function addDateRange(data){
+  data.map(result => {
+     result.dateRange = function() {
+	if (result.date == '1903') {
+	   console.log("BOE!")
+	   newArray = data.filter(result => {
+		return result.date < 1900
+	   })
+        }
+    }
+  })
+  return data
+}
+```
+
+Dit lukte alleen niet, omdat je volgens mij geen functie binnen een nieuw object kunt schrijven. Daarom heb ik het op een andere manier opgelost, namelijk door eerst het jaartal in dateRange te zetten en vervolgens dit jaartal weer veranderen. 
