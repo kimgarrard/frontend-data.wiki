@@ -341,3 +341,15 @@ function selectionChanged() {
 ```
 
 Wat nu alleen het probleem is is dat ik twee verschillende data moet gebruiken, namelijk de query en de inputLabels. De inputLabels kan ik in de functies gebruiken omdat deze als .data wordt meegegeven, maar de query kan ik niet gebruiken. Ik weet namelijk niet hoe ik dit mee moet geven, wanneer ik `.on('change', selectionChanged(data))` meegeef wordt deze gelijk uitgevoerd. Dat is niet de bedoeling, want dit moet pas wanneer de opties worden veranderd. 
+
+## Di 26-11
+Vandaag ben ik verder gegaan met het filteren op jaren. 
+```javascript
+//Voeg een range van jaar toe aan de data
+function addDateRange(data){
+  data.map(result => {
+     result.dateRange = 'test'
+  })
+return data
+}
+```
