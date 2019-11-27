@@ -442,3 +442,5 @@ function selectionChanged() {
 ```
 
 Ik dacht dat het moest zoals hierboven, maar het werkte steeds niet. Roy en Wiebe hebben meegekeken en hebben mij geholpen, ze zeiden allereerst dat ik newArray wel moest meegeven in de functie, dus: `newArray = plotImages(newArray)`. 
+
+Hierdoor is het uiteindelijk wel gelukt om het in mijn console te krijgen. Wanneer ik dan de optie veranderde, kreeg ik in de newArray minder objecten terug. De vervolgstap was om ervoor te zorgen dat dit ook op de kaart kwam te staan. 
