@@ -410,3 +410,8 @@ function changeDateRange(){
 }
 ```
 
+Toen dit gelukt was, heb ik de opties in het form veranderd naar de dateRange. Vervolgens heb ik een volgende functie aangeroepen met `.on('change', selectionChanged)`. Deze functie had Laurens ook geschreven en heb ik ook gebruikt. 
+
+```javascript
+
+```
