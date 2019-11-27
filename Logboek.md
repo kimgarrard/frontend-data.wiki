@@ -377,3 +377,36 @@ function addDateRange(data){
 ```
 
 Dit lukte alleen niet, omdat je volgens mij geen functie binnen een nieuw object kunt schrijven. Daarom heb ik het op een andere manier opgelost, namelijk door eerst het jaartal in dateRange te zetten en vervolgens dit jaartal weer veranderen. 
+
+```javascript
+//Voeg een datRange toe met het exacte jaartal
+function addDateRange(){
+  data.map(result => {
+       result.dateRange = result.date
+  })
+  return data
+}
+
+//Vervang het jaartal door de juiste dateRange
+function changeDateRange(){
+  data.map(result => {
+	if (result.dateRange > 1849 && result.dateRange < 1900) {
+		result.dateRange = result.dateRange.replace(result.dateRange, '1850 - 1899')
+	}
+
+	if (result.dateRange > 1899 && result.dateRange < 1950) {
+		result.dateRange = result.dateRange.replace(result.dateRange, '1900 - 1949')
+	}
+
+	if (result.dateRange > 1949 && result.dateRange < 2000) {
+		result.dateRange = result.dateRange.replace(result.dateRange, '1950 - 1999')
+	}
+
+	if (result.dateRange > 1999) {
+		result.dateRange = result.dateRange.replace(result.dateRange, '2000 en later')
+	}
+  })
+	return data
+}
+```
+
