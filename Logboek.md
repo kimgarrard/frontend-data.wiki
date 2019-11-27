@@ -410,8 +410,35 @@ function changeDateRange(){
 }
 ```
 
-Toen dit gelukt was, heb ik de opties in het form veranderd naar de dateRange. Vervolgens heb ik een volgende functie aangeroepen met `.on('change', selectionChanged)`. Deze functie had Laurens ook geschreven en heb ik ook gebruikt. 
+Toen dit gelukt was, heb ik de opties in het form veranderd naar de dateRange. Vervolgens ben ik weer verder gegaan met de selectionChanged functie. Allereerst moest ik mijn `let newArray` buiten de if statement schrijven. Daarnaast wilde ik dat de plotImages() functie opnieuw werd aangeroepen, zodat de images opnieuw geplot zouden worden. 
 
 ```javascript
+//This function will change the graph when the user selects another variable
+function selectionChanged() {
+  //'this' refers to the form element!
+  console.log("Changing graph to reflect this variable", this.value)
+	let year = this.value;
+	console.log('year', year)
 
+	let newArray;
+
+	console.log('this', this)
+	if (year == '1950 - 1999') {
+		console.log("Gelukt")
+		newArray = data.filter(result => {
+			return result.date < 1920
+		})
+	}
+
+	//newArray = data;
+	newArray = plotImages()
+	data = newArray;
+
+	console.log('newArray: ', newArray)
+
+	return newArray;
+
+}
 ```
+
+Ik dacht dat het moest zoals hierboven, maar het werkte steeds niet. Roy en Wiebe hebben meegekeken en hebben mij geholpen, ze zeiden allereerst dat ik newArray wel moest meegeven in de functie, dus: `newArray = plotImages(newArray)`. 
