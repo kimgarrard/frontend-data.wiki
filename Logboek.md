@@ -443,4 +443,14 @@ function selectionChanged() {
 
 Ik dacht dat het moest zoals hierboven, maar het werkte steeds niet. Roy en Wiebe hebben meegekeken en hebben mij geholpen, ze zeiden allereerst dat ik newArray wel moest meegeven in de functie, dus: `newArray = plotImages(newArray)`. 
 
-Hierdoor is het uiteindelijk wel gelukt om het in mijn console te krijgen. Wanneer ik dan de optie veranderde, kreeg ik in de newArray minder objecten terug. De vervolgstap was om ervoor te zorgen dat dit ook op de kaart kwam te staan. 
+Hierdoor is het uiteindelijk wel gelukt om het in mijn console te krijgen. Wanneer ik dan de optie veranderde, kreeg ik in de newArray minder objecten terug. De vervolgstap was om ervoor te zorgen dat dit ook op de kaart kwam te staan. Hier heb ik veel mee gepuzzeld, maar kwam ik écht niet uit. Uiteindelijk heb ik hulp aan Laurens gevraagd. Hij had mij de tip gegeven om mijn selectie en de data in een variabele op te slaan, wanneer je dit namelijk console logt kun je zien wat er met enter en exit gebeurd. 
+
+```javascript
+let images = g
+      .selectAll('imageDiv')
+      .data(plottableImages)
+
+console.log('images', images)
+```
+
+Hierdoor kwam ik erachter dat de nieuwe 4 (van newArray) wel bij enter kwamen, maar er werd niks geëxit. Ook gaf Laurens mij de tip om te schetsen, dit gaf me extra inzichten. Ik snapte nu in ieder geval dat de .exit().remove() niet werkte, alleen had ik verder geen idee waarom. 
