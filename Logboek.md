@@ -508,3 +508,51 @@ Alleen de imageDiv bestaat helemaal niet, daarom werd er niks verwijderd. Nu zie
 //exit
    g.selectAll('image').remove();
 ```
+
+Nu dit gelukt is, hoef ik alleen nog maar mijn selectionChanged() functie aan te passen zodat alles werkt:
+
+```javascript
+//This function will change the graph when the user selects another variable
+function selectionChanged() {
+  //'this' refers to the form element!
+  console.log("Changing graph to reflect this variable", this.value)
+	let year = this.value;
+	console.log('year', year)
+
+	console.log('dataSelection', data)
+
+	let newArray;
+
+	console.log('this', this)
+	if (year == '1850 - 1899') {
+		newArray = data.filter(result => {
+			return result.dateRange == '1850 - 1899'
+		})
+	}
+
+	if (year == '1900 - 1949') {
+		newArray = data.filter(result => {
+			return result.dateRange == '1900 - 1949'
+		})
+	}
+
+	if (year == '1950 - 1999') {
+		newArray = data.filter(result => {
+			return result.dateRange == '1950 - 1999'
+		})
+	}
+
+	if (year == '2000 en later') {
+		newArray = data.filter(result => {
+			return result.dateRange == '2000 en later'
+		})
+	}
+
+	plotImages(newArray)
+
+	console.log('newArray: ', newArray)
+
+	return newArray;
+
+}
+```
