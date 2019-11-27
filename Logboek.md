@@ -473,3 +473,38 @@ function transformData(source){
   return transformed
 }
 ```
+
+Vervolgens kreeg ik allemaal errors bij het plotten van mijn images, omdat mijn data nu anders genest was. Eerst wilde ik het zo oplossen:
+
+```javascript
+images
+	.attr('xlink:href', d => d.values.img)
+	.attr('class', 'images')
+	.attr('x', function(d) {
+		return projection([d.values.long, d.values.lat])[0]
+	})
+		.attr('y', function(d) {
+		return projection([d.values.long, d.values.lat])[1]
+	})
+	.on("mouseover", d => showDetails(d))
+	.on("mouseout", hideDetails)
+```
+
+De data zat nu genest binnen de values, maar dit werkte niet. Vervolgens heeft Robert me geholpen, hij zei dat ik nu de geneste data gebruik, terwijl ik eigenlijk de niet-geneste data moest gebruiken. Deze heb ik in een andere variabele meegegeven, waardoor het nu wel weer gewoon werkte. 
+
+Daarna ben ik weer verder gegaan met mijn enter update exit pattern. Ik kwam er gewoon echt niet uit, het enige wat ik wel wist was dat mijn `.exit().remove()` niet werkte. Robert heeft me geholpen en uiteindelijk bleek gewoon dat ik het verkeerd removede. Mijn remove stond op de images:
+
+```javascript
+let images = g
+      .selectAll('imageDiv')
+      .data(plottableImages)
+
+console.log('images', images)
+```
+
+Alleen de imageDiv bestaat helemaal niet, daarom werd er niks verwijderd. Nu ziet mijn exit code er als volgt uit:
+
+```javascript
+//exit
+   g.selectAll('image').remove();
+```
