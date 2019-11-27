@@ -410,7 +410,9 @@ function changeDateRange(){
 }
 ```
 
-Toen dit gelukt was, heb ik de opties in het form veranderd naar de dateRange. Vervolgens ben ik weer verder gegaan met de selectionChanged functie. Allereerst moest ik mijn `let newArray` buiten de if statement schrijven. Daarnaast wilde ik dat de plotImages() functie opnieuw werd aangeroepen, zodat de images opnieuw geplot zouden worden. 
+Toen dit gelukt was, heb ik de opties in het form veranderd naar de dateRange. Wat wel een probleem hiervan was, was dat ik alle dateRanges terugkreeg, dus ik kreeg alle opties (nu 10 door limiet) in mijn form maar wel veel met dezelfde dataRange. Hierom wilde ik met nest gaan werken, maar eerst wilde ik de filterfunctie überhaupt werkend krijgen. 
+
+Vervolgens ben ik weer verder gegaan met de selectionChanged functie. Allereerst moest ik mijn `let newArray` buiten de if statement schrijven. Daarnaast wilde ik dat de plotImages() functie opnieuw werd aangeroepen, zodat de images opnieuw geplot zouden worden. 
 
 ```javascript
 //This function will change the graph when the user selects another variable
@@ -454,3 +456,20 @@ console.log('images', images)
 ```
 
 Hierdoor kwam ik erachter dat de nieuwe 4 (van newArray) wel bij enter kwamen, maar er werd niks geëxit. Ook gaf Laurens mij de tip om te schetsen, dit gaf me extra inzichten. Ik snapte nu in ieder geval dat de .exit().remove() niet werkte, alleen had ik verder geen idee waarom. 
+
+## Wo 27-11
+Vandaag ben ik begonnen met het nesten van mijn data. Ik heb de data getransformeerd en genest op dateRange, deze code heb ik van Laurens. 
+
+```javascript
+//code van Laurens, https://beta.vizhub.com/Razpudding/2e039bf6e39a421180741285a8f735a3?edit=files&file=index.js
+//Nest the data per date
+function transformData(source){
+  let transformed = d3.nest()
+  	.key(function(d) { return d.dateRange; })
+		.entries(source);
+  transformed.forEach(yearRange => {
+    yearRange.amount = yearRange.values.length
+  })
+  return transformed
+}
+```
