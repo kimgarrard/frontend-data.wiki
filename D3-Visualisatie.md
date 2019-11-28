@@ -1,0 +1,1 @@
+De afgelopen weken hebben we gewerkt met D3 en heb ik hier steeds beter mee leren werken. Om te beginnen heb ik tutorials gekeken om de basis te begrijpen, 
