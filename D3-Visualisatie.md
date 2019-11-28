@@ -118,6 +118,7 @@ function cleanData(data){
   	})
    return result
 }
+```
 
 De volgende functie is de changeImageURL() functie, deze vervangt alle 'http' door https' aan het begin. Als dit niet gebeurd, kunnen de afbeeldingen niet worden weergegeven. 
 
@@ -183,5 +184,41 @@ function plotImages(data) {
 ```
 
 # Visualisatie frontend-data
-Dit was de basis van waaruit ik verder ben gaan werken. 
 
+## Stap 1: details wanneer je over de image hovert
+Ik ben begonnen met het proberen om tekst te laten verschijnen wanneer je over een foto hovert met D3. 
+
+Dit is nu mijn code 
+```javascript
+svg
+  .on("mouseover", handleMouseOver)
+  // .on("mouseout", handleMouseOut);
+}
+
+function handleMouseOver(data) {  
+  svg
+    .append("text")
+    .text('test')
+    .attr('class', 'tekst')
+```
+
+De text wordt nu aangemaakt, maar deze is nog niet helemaal zichtbaar (heeft waarschijnlijk met de positionering binnen de SVG te maken). De volgende stap is dat de tekst goed zichtbaar is en de titel van dat plaatje verschijnt. 
+
+Verder heb ik ook geprobeerd zoom en drag toe te voegen aan mijn kaart.
+
+```javascript
+function zoomToMap(){
+  svg
+    .call(d3.zoom()
+      	.extent([[0, 0], [width, height]])
+      	.scaleExtent([1, 2])
+      	.on("zoom", zoomed));
+}
+
+function zoomed() {
+    svg.attr("transform", d3.event.transform);
+  }
+```
+
+Dit zoomen gaat nu nog niet goed, want hij zoomt niet in vanaf het midden. 
+Morgen wil ik mijn repository klaarzetten en verder gaan met de zoom en tekst. 
