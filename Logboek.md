@@ -342,7 +342,8 @@ function selectionChanged() {
 
 Wat nu alleen het probleem is is dat ik twee verschillende data moet gebruiken, namelijk de query en de inputLabels. De inputLabels kan ik in de functies gebruiken omdat deze als .data wordt meegegeven, maar de query kan ik niet gebruiken. Ik weet namelijk niet hoe ik dit mee moet geven, wanneer ik `.on('change', selectionChanged(data))` meegeef wordt deze gelijk uitgevoerd. Dat is niet de bedoeling, want dit moet pas wanneer de opties worden veranderd. 
 
-Uiteindelijk heeft Laurens me geholpen. Ik heb nu de `let data` bovenaan staan, zodat ik deze niet steeds hoef door te geven. Hierdoor kon ik deze gebruiken in mijn functie, alleen helaas werkte dit nog steeds niet. Wanneer ik de query als data aangaf, kon ik de andere data weer niet gebruiken. 
+## Di 26 - 11
+Vandaag ben ik verder gegaan met het filteren en uiteindelijk heeft Laurens me geholpen. Ik heb nu de `let data` bovenaan staan, zodat ik deze niet steeds hoef door te geven. Hierdoor kon ik deze gebruiken in mijn functie, alleen helaas werkte dit nog steeds niet. Wanneer ik de query als data aangaf, kon ik de andere data weer niet gebruiken. 
 
 Hierom heb ik uiteindelijk bedacht om toch de data uit mijn query aan te passen, en hier een object met dateRange in aan te maken. 
 
@@ -665,4 +666,11 @@ Dit lukte alleen steeds niet, dus uiteindelijk heb ik toch maar bedacht om een d
 
 Nu alles 'klaar' was, heb ik nog een keer naar mijn issues gekeken (dit waren er bijna 20). Zo had ik ook voor mezelf opgeschreven dat het nice was als de opties van jaartallen op volgorde van oud -> nieuw was. Dit bleek eigenlijk vrij simpel te zijn:
 `.key(function(d) { return d.dateRange; }).sortKeys(d3.ascending)`
+
+Verder heb ik:
+* Via netlify mijn website gedeployd
+* Readme geschreven
+* Wiki bijgewerkt
+* In de wiki over enter, update en exit geschreven
+* Css gedaan 
 
