@@ -186,7 +186,7 @@ function plotImages(data) {
 # Visualisatie frontend-data
 
 ## Stap 1: details wanneer je over de image hovert
-Ik ben begonnen met het proberen om tekst te laten verschijnen wanneer je over een foto hovert met D3. 
+Ik ben begonnen met het proberen om tekst te laten verschijnen wanneer je over een foto hovert met D3. Daarvoor heb ik [dit voorbeeld](http://bl.ocks.org/WilliamQLiu/76ae20060e19bf42d774) gebruikt, vooral om te kijken hoe je de functies aanroept met mouseover. 
 
 Dit is nu mijn code 
 ```javascript
@@ -203,22 +203,3 @@ function handleMouseOver(data) {
 ```
 
 De text wordt nu aangemaakt, maar deze is nog niet helemaal zichtbaar (heeft waarschijnlijk met de positionering binnen de SVG te maken). De volgende stap is dat de tekst goed zichtbaar is en de titel van dat plaatje verschijnt. 
-
-Verder heb ik ook geprobeerd zoom en drag toe te voegen aan mijn kaart.
-
-```javascript
-function zoomToMap(){
-  svg
-    .call(d3.zoom()
-      	.extent([[0, 0], [width, height]])
-      	.scaleExtent([1, 2])
-      	.on("zoom", zoomed));
-}
-
-function zoomed() {
-    svg.attr("transform", d3.event.transform);
-  }
-```
-
-Dit zoomen gaat nu nog niet goed, want hij zoomt niet in vanaf het midden. 
-Morgen wil ik mijn repository klaarzetten en verder gaan met de zoom en tekst. 
