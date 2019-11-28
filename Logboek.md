@@ -600,7 +600,7 @@ Mijn volgende vraag ging dus over het form. Uiteindelijk hebben we in de `transf
 //Nest the data per dateRange
 function transformData(source){
   let transformed = d3.nest()
-  	.key(function(d) { return d.dateRange; }).sortKeys(d3.ascending)
+  	.key(function(d) { return d.dateRange; })
 	.entries(source);
   transformed.push({ key: "Alle jaren", values: source, })
   transformed.forEach(yearRange => {
@@ -664,4 +664,6 @@ Dit lukte alleen steeds niet, dus uiteindelijk heb ik toch maar bedacht om een d
 </form>
 ```
 
-Verder heb ik css gedaan. 
+Nu alles 'klaar' was, heb ik nog een keer naar mijn issues gekeken (dit waren er bijna 20). Zo had ik ook voor mezelf opgeschreven dat het nice was als de opties van jaartallen op volgorde van oud -> nieuw was. Dit bleek eigenlijk vrij simpel te zijn:
+`.key(function(d) { return d.dateRange; }).sortKeys(d3.ascending)`
+
