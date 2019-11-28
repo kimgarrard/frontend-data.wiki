@@ -12,7 +12,51 @@ Met exit verwijder je alle html elementen die leeg blijven. Stel je hebt bijvoor
 # Zelf toegepast
 Dit enter, update en exit pattern heb ik zelf ook toegepast. Op mijn site zie je een wereldkaart met foto's hierop geplot, aan het begin zie je alle foto's uit alle jaartallen. Wanneer je een optie (in een soort dropdown) selecteert, bijvoorbeeld 1900 - 1950, wordt de functie `plotImages()` opnieuw aangeroepen en wordt er gebruik gemaakt van het pattern. 
 
-Mijn functie ziet er als volgt uit:
+Mijn functie ziet er als volgt uit, in de comments zie je wat enter, update en exit is:
 ```javascript
+function plotImages(plottableImages) {
 
+    let images = g
+      .selectAll('.images')
+      .data(plottableImages)
+
+    //enter
+    images
+      .enter()
+      //dankzij hulp van Laurens
+      .append('image')
+        .attr('xlink:href', d => d.img)
+        .attr('class', 'images')
+        .attr('x', function(d) {
+          return projection([d.long, d.lat])[0]
+        })
+        .attr('y', function(d) {
+          return projection([d.long, d.lat])[1]
+        })
+  	.on("mouseover", d => showDetails(d))
+        .on("mouseout", hideDetails);
+
+    //update
+    images
+      .attr('xlink:href', d => d.img)
+      .attr('class', 'images')
+      .attr('x', function(d) {
+	return projection([d.long, d.lat])[0]
+      })
+      .attr('y', function(d) {
+	return projection([d.long, d.lat])[1]
+      })
+      .on("mouseover", d => showDetails(d))
+      .on("mouseout", hideDetails)
+
+    //exit
+    images.exit().remove();
+
+}
 ```
+
+Je ziet bovenaan mijn `.enter()`. Deze enter staat op de images, de images `.selectAll` 
+
+let images = g
+      .selectAll('.images')
+      .data(plottableImages)
