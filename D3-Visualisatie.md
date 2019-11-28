@@ -93,3 +93,41 @@ async function data() {
   data = plotImages(data)
 }
 ```
+
+De eerste functie is de loadJSONData() functie, hierin wordt de query omgezet in json. 
+
+```javascript
+//Code van Laurens
+//Data wordt geladen en omgezet in json
+function loadJSONData(url, query){
+  return json(endpoint +"?query="+ encodeURIComponent(query) + "&format=json")
+    .then(data => data.results.bindings)
+}
+```
+
+De volgende functie is de cleanData() functie, deze zorgt ervoor dat het minder genest zit. Eerst moest je overal .value achter zetten, maar dat hoeft nu niet meer. 
+
+```javascript
+//Code van Laurens, parameter (data) aangepast
+//This function gets the nested value out of the object in each property in our data
+function cleanData(data){
+   let result = {}
+    Object.entries(data)
+    	.map(([key, propValue]) => {
+	     result[key] = propValue.value
+  	})
+   return result
+}
+
+De volgende functie is de changeImageURL() functie, deze vervangt alle 'http' door https' aan het begin. Als dit niet gebeurd, kunnen de afbeeldingen niet worden weergegeven. 
+
+```javascript
+//Vervang 'http' door 'https'
+function changeImageURL(results){
+  results.map(result => {
+    result.img = result.img.replace('http', 'https')
+  })
+  return results
+}
+```
+
