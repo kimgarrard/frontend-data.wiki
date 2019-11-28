@@ -580,4 +580,7 @@ Daarna heb ik geprobeerd om in mijn html bestand de optie toe te voegen
 Dit lukte wel, alleen wanneer ik vervolgens mijn javascript ging aanpassen werkte het weer niet. Dan kwam er bijvoorbeeld vier keer 'Alle jaren' te staan, of stonden wel de jaartallen in maar werd de eerste optie (1850 - 1900) overschreven door 'Alle jaren'. Hier heb ik lang mee gepuzzeld maar ben er uiteindelijk niet uitgekomen. 
 
 ## Do 28-11
-Vand
+Vandaag heb ik eerst nog even gekeken of ik dat werkend kreeg met de optie 'Alle jaren'. Uiteindelijk heb ik het aan Laurens gevraagd en hij heeft mij heel erg geholpen. Ik had eigenlijk nog twee belangrijke punten:
+* Ik vroeg me af of mijn enter update exit pattern nu eigenlijk wel goed was, omdat in de functie eigenlijk eerst alles verwijderd wordt en dan alles weer opnieuw geënterd. 
+* Ik wilde mijn form fixen, zodat er bij 'alle jaren' komt te staan. 
+
