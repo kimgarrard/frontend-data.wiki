@@ -131,3 +131,57 @@ function changeImageURL(results){
 }
 ```
 
+<details>
+ <summary>Code kaart maken</summary>
+
+Om de kaart te maken maak ik gebruik van 2 functies, deze heb ik uit het voorbeeld van Laurens gebruikt. 
+
+```javascript
+function setupMap(){
+  svg
+    .append('path')
+      .attr('class', 'sphere')
+      .attr('d', pathGenerator({ type: 'Sphere' }))
+}
+
+function drawMap() {
+  json('https://unpkg.com/world-atlas@1.1.4/world/110m.json').then(data => {
+    const countries = feature(data, data.objects.countries);
+    svg
+      .selectAll('path')
+      .data(countries.features)
+      .enter()
+      .append('path')
+        .attr('class', 'country')
+        .attr('d', pathGenerator)
+  })
+}
+```
+
+</details>
+
+De laatste functie is de plotImages() functie, deze plot alle afbeeldingen op de juiste plek op de kaart. 
+
+```javascript
+function plotImages(data) {
+    svg
+      .selectAll('imageDiv')
+      .data(data)
+      .enter()
+      .append('image')
+	//met d => d.img heeft Laurens mee geholpen
+        .attr("xlink:href", d => d.img)
+        .attr('class', 'images')
+	//c voor x&y weghalen heeft Laurens mee geholpen
+        .attr('x', function(d) {
+          return projection([d.long, d.lat])[0]
+        })
+        .attr('y', function(d) {
+          return projection([d.long, d.lat])[1]
+        })
+}
+```
+
+# Visualisatie frontend-data
+Dit was de basis van waaruit ik verder ben gaan werken. 
+
