@@ -245,3 +245,27 @@ function hideDetails() {
         .remove()
 }
 ```
+
+Vandaag ben ik begonnen met mijn code verder schrijven. Zo heb ik er nu voor gezorgd dat wanneer je over de plaatjes hovert, je naast de titel ook het plaatje groot ziet. Mijn functies voor het hoveren zien er nu als volgt uit:
+
+```javascript
+function showDetails(d) {
+    detailsDiv
+      .append("p")
+        .attr('class', 'DetailsTekst')
+        .text(d.title);
+                
+        console.log('test:', d.title)
+  
+    detailsDiv
+      .append("img")
+  	.attr('src', d.img)
+  	.attr('class', 'DetailsImg')
+}
+
+function hideDetails() {  
+    detailsDiv
+      .selectAll('p, img')
+        .remove()
+}
+```
