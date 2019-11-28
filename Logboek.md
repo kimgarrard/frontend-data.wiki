@@ -556,3 +556,14 @@ function selectionChanged() {
 
 }
 ```
+
+Wat mijn volgende probleem was, was dat standaard de eerste optie werd laten zien in de dropdown. Hierdoor staat er 1850 - 1900 aan het begin, terwijl op de kaart juist de foto's uit alle jaren te zien zijn. Hier ben ik heel lang mee bezig geweest en heb geprobeerd om dit op te lossen. 
+
+Mijn eerste idee was op een extra optie toe te voegen, maar dit lukte niet. 
+```javascript
+const form = d3.select('form')
+    .attr('value', d => d.key)
+    .text('Alle jaren', d => d.key)
+``` 
+
+Ook heb ik geprobeerd om de komma door een '+' te vervangen, maar dan kreeg ik 'Alle jaren1900 - 1950'. Hier heb ik even mee gespeeld, maar ik kwam er echt niet uit. Wel had ik bedacht dat het kwam doordat de values de d => d.key zijn en dit zijn er 4. Er komen dus hoe dan ook 4 waardes uit.  
