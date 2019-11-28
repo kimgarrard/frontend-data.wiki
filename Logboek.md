@@ -609,3 +609,34 @@ function transformData(source){
   return transformed
 }
 ```
+
+Deze data werd gelijk in de opties toegevoegd, alleen moest ik er nog voor zorgen dat alle foto's ook kwamen wanneer deze optie werd aangeklikt. Eerst ging ik heel moeilijk denken, de data moest namelijk wel de gefilterde data zijn die op key gesorteerd was (dacht ik). Zo kwam ik er niet uit:
+
+```javascript
+if (year == 'Alle jaren') {
+	pNumber.text('Aantal fotos: ' + filteredData[4].amount)
+	newArray = filteredData.filter(result => {
+		let test = result.key == 'Alle jaren'
+		console.log('result', test)
+		return result.key == 'Alle jaren'
+	})
+}
+```
+
+Uiteindelijk had ik bedacht dat ik ook gewoon alle results kon returnen, dus op dezelfde manier als bij de andere if statements. 
+
+```javascript
+if (year == '2000 en later') {
+	pNumber.text('Aantal fotos: ' + filteredData[3].amount)
+	newArray = data.filter(result => {
+		return result.dateRange == '2000 en later'
+	})
+}
+
+if (year == 'Alle jaren') {
+	pNumber.text('Aantal fotos: ' + filteredData[4].amount)
+		newArray = data.filter(result => {
+			return result
+	})
+}
+```
