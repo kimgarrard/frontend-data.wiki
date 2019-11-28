@@ -272,4 +272,61 @@ function hideDetails() {
 ```
 
 ## Stap 2: zoom toevoegen aan de kaart
-Daarnaast wilde ik ook zorgen dat je op de kaart kunt in- en uitzoomen. 
+Daarnaast wilde ik ook zorgen dat je op de kaart kunt in- en uitzoomen, dit heb ik eerst zo geprobeerd:
+
+```javascript
+function zoomToMap(){
+  svg
+    .call(d3.zoom()
+      	.extent([[0, 0], [width, height]])
+      	.scaleExtent([1, 2])
+      	.on("zoom", zoomed));
+}
+
+function zoomed() {
+    svg.attr("transform", d3.event.transform);
+  }
+```
+
+Dit zoomen gaat nu alleen nog niet goed, want hij zoomt niet in vanaf het midden. Ik ben later weer verder gegaan met het zoomen. Ik heb meerdere sites bezocht en dingen geprobeerd, maar het lukte steeds niet. Uiteindelijk heb ik op de [wiki van Marissa](https://github.com/marissaverdonck/frontend-data/wiki/Interactie-uitwerking) gekeken, want haar was het wel gelukt. Hier had zij de link naar de [YouTube tutorial](https://www.youtube.com/watch?v=9ZB1EgaJnBU) van Curran geplaatst, deze heb ik bekeken en uiteindelijk ben ik eruit gekomen. 
+
+```javascript
+const g = svg.append('g');
+
+svg.call(zoom().on('zoom', () => {
+  g.attr('transform', event.transform);
+}))
+```
+
+## Stap 3: klikken door de tijd heen
+Om te beginnen wilde ik even kijken of het me zou lukken om statisch foto's op de kaart weer te geven uit een bepaald jaar. Mijn endpoint werkte alleen even niet, waardoor ik een test in codepen heb gedaan. Dit is uiteindelijk gelukt:
+
+```javascript
+let products = [
+  {
+    name: "chair",
+    inventory: 5,
+    year: 1933
+  },
+  {
+    name: "table",
+    inventory: 10,
+    year: 2001
+  },
+  {
+    name: "sofa",
+    inventory: 2,
+    year: 1940
+  }
+];
+
+function showNames() {
+  products.map(product => {
+    if (product.year < 1950) {
+      console.log(product);
+    }
+  })
+}
+
+showNames();
+```
