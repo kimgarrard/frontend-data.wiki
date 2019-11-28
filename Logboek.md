@@ -640,3 +640,28 @@ if (year == 'Alle jaren') {
 	})
 }
 ```
+
+Vervolgens had ik nog het probleem dat er bij default de eerste optie komt te staan, en dit was nu '1850 - 1900' in plaats van 'Alle jaren'. Ik heb veel gezocht op het internet over hoe ik dit kan fixen in javascript, dat je de optie bij default selected maakt. Bijvoorbeeld met zulke voorbeelden:
+
+```javascript
+document.getElementById("mySelect").selectedIndex = "2";
+```
+```javascript
+document.getElementById("orange").selected = true;
+```
+
+Dit lukte alleen steeds niet, dus uiteindelijk heb ik toch maar bedacht om een deel van mijn form in html te zetten:
+
+```html
+<form>
+      <select class="select-css">
+        <option></option>
+        <option></option>
+        <option></option>
+        <option></option>
+        <option selected></option>
+      </select>
+</form>
+```
+
+Verder heb ik css gedaan. 
