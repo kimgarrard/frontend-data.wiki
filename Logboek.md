@@ -342,10 +342,9 @@ function selectionChanged() {
 
 Wat nu alleen het probleem is is dat ik twee verschillende data moet gebruiken, namelijk de query en de inputLabels. De inputLabels kan ik in de functies gebruiken omdat deze als .data wordt meegegeven, maar de query kan ik niet gebruiken. Ik weet namelijk niet hoe ik dit mee moet geven, wanneer ik `.on('change', selectionChanged(data))` meegeef wordt deze gelijk uitgevoerd. Dat is niet de bedoeling, want dit moet pas wanneer de opties worden veranderd. 
 
-## Di 26-11
-Vandaag ben ik verder gegaan met het filteren op jaren. Dit lukte dus niet omdat ik mijn query niet door kon geven, toen heeft Laurens mij geholpen. Ik heb de `let data` bovenaan staan, zodat ik deze niet steeds hoef door te geven. Hierdoor kon ik deze gebruiken in mijn functie, alleen helaas werkte dit nog steeds niet. Wanneer ik de query als data aangaf, kon ik de andere data weer niet gebruiken. 
+Uiteindelijk heeft Laurens me geholpen. Ik heb nu de `let data` bovenaan staan, zodat ik deze niet steeds hoef door te geven. Hierdoor kon ik deze gebruiken in mijn functie, alleen helaas werkte dit nog steeds niet. Wanneer ik de query als data aangaf, kon ik de andere data weer niet gebruiken. 
 
-Hierom heb ik uiteindelijk bedacht om toch de data uit mijn query aan te passen, en hier een object met dataRange in aan te maken. 
+Hierom heb ik uiteindelijk bedacht om toch de data uit mijn query aan te passen, en hier een object met dateRange in aan te maken. 
 
 ```javascript
 //Voeg een range van jaar toe aan de data
@@ -379,7 +378,7 @@ function addDateRange(data){
 Dit lukte alleen niet, omdat je volgens mij geen functie binnen een nieuw object kunt schrijven. Daarom heb ik het op een andere manier opgelost, namelijk door eerst het jaartal in dateRange te zetten en vervolgens dit jaartal weer veranderen. 
 
 ```javascript
-//Voeg een datRange toe met het exacte jaartal
+//Voeg een dateRange toe met het exacte jaartal
 function addDateRange(){
   data.map(result => {
        result.dateRange = result.date
