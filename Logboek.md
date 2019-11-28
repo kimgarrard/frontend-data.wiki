@@ -566,4 +566,18 @@ const form = d3.select('form')
     .text('Alle jaren', d => d.key)
 ``` 
 
-Ook heb ik geprobeerd om de komma door een '+' te vervangen, maar dan kreeg ik 'Alle jaren1900 - 1950'. Hier heb ik even mee gespeeld, maar ik kwam er echt niet uit. Wel had ik bedacht dat het kwam doordat de values de d => d.key zijn en dit zijn er 4. Er komen dus hoe dan ook 4 waardes uit.  
+Ook heb ik geprobeerd om de komma door een '+' te vervangen, maar dan kreeg ik 'Alle jaren1900 - 1950'. Hier heb ik even mee gespeeld, maar ik kwam er echt niet uit. Wel had ik bedacht dat het kwam doordat de values de d => d.key zijn en dit zijn er 4. Er komen dus hoe dan ook 4 waardes uit. 
+
+Daarna heb ik geprobeerd om in mijn html bestand de optie toe te voegen
+```html
+<form>
+  <select class="select-css">
+    <option selected> Alle jaren</option>
+  </select>
+</form>
+```
+
+Dit lukte wel, alleen wanneer ik vervolgens mijn javascript ging aanpassen werkte het weer niet. Dan kwam er bijvoorbeeld vier keer 'Alle jaren' te staan, of stonden wel de jaartallen in maar werd de eerste optie (1850 - 1900) overschreven door 'Alle jaren'. Hier heb ik lang mee gepuzzeld maar ben er uiteindelijk niet uitgekomen. 
+
+## Do 28-11
+Vand
