@@ -202,4 +202,46 @@ function handleMouseOver(data) {
     .attr('class', 'tekst')
 ```
 
-De text wordt nu aangemaakt, maar deze is nog niet helemaal zichtbaar (heeft waarschijnlijk met de positionering binnen de SVG te maken). De volgende stap is dat de tekst goed zichtbaar is en de titel van dat plaatje verschijnt. 
+De text wordt nu aangemaakt, maar deze is nog niet helemaal zichtbaar (heeft waarschijnlijk met de positionering binnen de SVG te maken). De volgende stap is dat de tekst goed zichtbaar is en de titel van dat plaatje verschijnt. Dit heb ik eerst zo geprobeerd:
+
+```javascript
+svg
+  .on("mouseover", handleMouseOver)
+  // .on("mouseout", handleMouseOut);
+}
+
+function handleMouseOver(data) {  
+  svg
+    .append("text")
+    .text(function(d) {
+      return [d.title];  
+    });
+```
+
+Dit lukte alleen niet, dus ben ik beter naar mijn code gaan kijken. Uiteindelijk kwam ik door veel console loggen erachter dat de data niet wordt meegegeven (logisch). Lennart heeft mij geholpen en uiteindelijk is het gelukt:
+
+```javascript
+function plotImages(dataImg) {
+    svg
+  	.on("mouseover", d => showDetails(d))
+        .on("mouseout", hideDetails);
+  	
+return dataImg
+}
+
+function showDetails(dataDetails) {
+    detailsDiv
+      .append("p")
+        //.text('test')
+        .attr('class', 'tekst')
+        .text(dataDetails.title);
+                
+        console.log('test:', dataDetails.title)
+}
+
+function hideDetails() {  
+    detailsDiv
+      .selectAll('p')
+        .remove()
+}
+```
