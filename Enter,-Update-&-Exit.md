@@ -55,8 +55,10 @@ function plotImages(plottableImages) {
 }
 ```
 
-Je ziet bovenaan mijn `.enter()`. Deze enter staat op de images, de images `.selectAll` 
+Je ziet bovenaan mijn `.enter()`. Deze enter staat op de images, de images `.selectAll(.images)` selecteert alles met de className images, maar deze bestaan nog niet. Ook wordt de data meegegeven aan de images. Vervolgens `.enter()` ik op de images, waardoor deze worden toegevoegd zodra er waardes aan worden toegekend. 
 
-let images = g
-      .selectAll('.images')
-      .data(plottableImages)
+Na de `.enter()` append ik het svg image element. Vervolgens geef ik hier allerlei waardes aan mee, zoals de link van de images, de x en y positie van de images (dit komt allemaal uit mijn sparql query). Ook geef ik ze een class mee en een functie die wordt uitgevoerd wanneer er met de muis over de images wordt bewogen. 
+
+Na het enter stuk zie je ook een update pattern. Deze lijkt qua structuur heel erg op het enter deel, alleen wordt er niks nieuws aangemaakt (geen nieuwe images). De update werkt hier, omdat hij opnieuw kijkt naar de images. Deze bevat nog steeds `selectAll(.images)`, maar dit keer bestaan de images dus wel met de className images. 
+
+Na het update pattern wordt ook nog `.exit().remove()` uitgevoerd op de images. Dit zorgt ervoor dat de images die niet bij de 'eis' horen, worden verwijderd. Wanneer ik deze regel weghaal, zou simpelweg alles blijven staan. 
