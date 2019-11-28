@@ -270,3 +270,6 @@ function hideDetails() {
         .remove()
 }
 ```
+
+## Stap 2: zoom toevoegen aan de kaart
+Daarnaast wilde ik ook zorgen dat je op de kaart kunt in- en uitzoomen. 
