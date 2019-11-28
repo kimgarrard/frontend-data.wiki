@@ -582,5 +582,30 @@ Dit lukte wel, alleen wanneer ik vervolgens mijn javascript ging aanpassen werkt
 ## Do 28-11
 Vandaag heb ik eerst nog even gekeken of ik dat werkend kreeg met de optie 'Alle jaren'. Uiteindelijk heb ik het aan Laurens gevraagd en hij heeft mij heel erg geholpen. Ik had eigenlijk nog twee belangrijke punten:
 * Ik vroeg me af of mijn enter update exit pattern nu eigenlijk wel goed was, omdat in de functie eigenlijk eerst alles verwijderd wordt en dan alles weer opnieuw geënterd. 
-* Ik wilde mijn form fixen, zodat er bij 'alle jaren' komt te staan. 
+* Ik wilde mijn form fixen, zodat er bij default 'alle jaren' komt te staan. 
 
+Eerst gingen we kijken naar mijn enter update exit pattern. Ik deed het nu niet op de goede manier, omdat ik eerst alles verwijderde. Eigenlijk was de oplossing heel simpel, mijn let images zag er als volgt uit: 
+
+```javascript
+let images = g
+      .selectAll('imageDiv')
+      .data(plottableImages)
+```
+
+Alleen deze `imageDiv` bestond helemaal niet, ik moest dit alleen veranderen naar `.selectAll('.images')` en dan werkte het. 
+
+Mijn volgende vraag ging dus over het form. Uiteindelijk hebben we in de `transformData()` functie een nieuwe key gepusht met 'Alle jaren'. 
+
+```javascript
+//Nest the data per dateRange
+function transformData(source){
+  let transformed = d3.nest()
+  	.key(function(d) { return d.dateRange; }).sortKeys(d3.ascending)
+	.entries(source);
+  transformed.push({ key: "Alle jaren", values: source, })
+  transformed.forEach(yearRange => {
+    yearRange.amount = yearRange.values.length
+  })
+  return transformed
+}
+```
