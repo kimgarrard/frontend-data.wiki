@@ -13,4 +13,4 @@ Er werden plaatjes geplot op de juiste locatie, maar verder was er nog geen inte
 * Hover over de images, je ziet dan details
 * Dropdown met tijden, je kunt door de tijd heen klikken
 
-# Het proces
+# Werken met D3
