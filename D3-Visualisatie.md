@@ -330,3 +330,403 @@ function showNames() {
 
 showNames();
 ```
+
+Hierna wilde ik dit toepassen op mijn website, ik wilde ervoor zorgen dat je in de console alleen objecten zag met een jaartal lager dan 1950. Dit was uiteindelijk gelukt:
+
+```javascript
+function filterByYear(results) {
+  results.map(result => {
+     if (result.date < 1950) {
+	console.log('test: ', result);
+     }
+  })
+}
+```
+
+Hierna wilde ik alleen dat de resultaten ook gefilterd werden, dus dat alleen deze resultaten op de kaart kwamen te staan. Hier ben ik een tijdje mee bezig geweest, tot ik bedacht dat dit eigenlijk hetzelfde werkt als de data opschonen. Ik wilde dat dit filteren eerst zou gebeuren, voordat de foto's worden geplot. Hierom heb ik dit in een losse functie gezet en deze aangeroepen in mijn main(). 
+Ik kwam er alleen niet uit hoe ik de gefilterde data moest meegeven, dit lukte steeds niet met return. Uiteindelijk had Coen mij geholpen en hij zei dat ik waarschijnlijk beter .filter kan gebruiken. 
+
+```javascript
+function filterByYear(results) {
+//Hulp van Coen
+let newArray = results.filter(result => {
+   return result.date < 1950
+})
+
+console.log('newArray: ', newArray)
+
+return newArray
+}
+```
+
+De volgende stap was om een dropdown te maken, hiervoor heb ik het [voorbeeld](https://beta.vizhub.com/Razpudding/4a61de4a4034423a98ae79d0135781f7?edit=files&file=index.js) van Laurens gebruikt. Dit was wel even puzzelen, omdat ik eerst moest uitzoeken hoe ik de data mee zou geven. Deze heb ik los opgeschreven. 
+
+```javascript
+const inputLabels = [
+  {
+    year: '1850 - 1900'
+  },
+  {
+    year: '1900 - 1950'
+  },
+  {
+    year: '1950 - 2000'
+  }
+];
+
+function setupInput(data, d){
+  const form = d3.select('form')
+    .append('select')
+    //.on('change', selectionChanged)
+    .selectAll('option')
+    .data(d)
+    // console.log(d)
+    .enter()
+    .append('option')
+    .attr('value', d => d.year)
+    .text(d => d.year)
+    // console.log("form",form)
+}
+```
+
+De volgende stap was om de selectionChanged functie te gebruiken, deze zorgt ervoor dat de data verandert als de optie in het dropdown menu wordt verandert. Hier ben ik heel lang mee bezig geweest, en uiteindelijk is het nog steeds niet gelukt. Het lukte wel om in mijn console een bericht te krijgen met wat er was aangepast in de opties, dus je zag bijvoorbeeld 'GELUKT' als de optie 1900 - 1950 was aangeklikt. 
+
+```javascript
+function selectionChanged() {
+//console.log('hoi ', d)
+//'this' refers to the form element!
+   console.log("Changing graph to reflect this variable", this.value)
+   let year = this.value;
+   console.log('year', year)
+
+   console.log('this', this)
+   if (year == '1900 - 1950') {
+      //console.log('GELUKT')
+      let newArray = data.filter(result => {
+	return result.date < 1900
+	})
+      }
+
+   console.log('newArray: ', newArray)
+
+   return newArray
+}
+```
+
+Wat nu alleen het probleem is is dat ik twee verschillende data moet gebruiken, namelijk de query en de inputLabels. De inputLabels kan ik in de functies gebruiken omdat deze als .data wordt meegegeven, maar de query kan ik niet gebruiken. Ik weet namelijk niet hoe ik dit mee moet geven, wanneer ik `.on('change', selectionChanged(data))` meegeef wordt deze gelijk uitgevoerd. Dat is niet de bedoeling, want dit moet pas wanneer de opties worden veranderd. 
+
+Uiteindelijk heeft Laurens me geholpen. Ik heb nu de `let data` bovenaan staan, zodat ik deze niet steeds hoef door te geven. Hierdoor kon ik deze gebruiken in mijn functie, alleen helaas werkte dit nog steeds niet. Wanneer ik de query als data aangaf, kon ik de andere data weer niet gebruiken. 
+
+Hierom heb ik uiteindelijk bedacht om toch de data uit mijn query aan te passen, en hier een object met dateRange in aan te maken. 
+
+```javascript
+//Voeg een range van jaar toe aan de data
+function addDateRange(data){
+  data.map(result => {
+     result.dateRange = 'test'
+  })
+return data
+}
+```
+
+Nu dit gelukt is, wil ik nog ervoor zorgen dat er een range komt te staan. Dit heb ik eerst geprobeerd op deze manier: 
+
+```javascript
+//Voeg een range van jaar toe aan de data
+function addDateRange(data){
+  data.map(result => {
+     result.dateRange = function() {
+	if (result.date == '1903') {
+	   console.log("BOE!")
+	   newArray = data.filter(result => {
+		return result.date < 1900
+	   })
+        }
+    }
+  })
+  return data
+}
+```
+
+Dit lukte alleen niet, omdat je volgens mij geen functie binnen een nieuw object kunt schrijven. Daarom heb ik het op een andere manier opgelost, namelijk door eerst het jaartal in dateRange te zetten en vervolgens dit jaartal weer veranderen. 
+
+```javascript
+//Voeg een dateRange toe met het exacte jaartal
+function addDateRange(){
+  data.map(result => {
+       result.dateRange = result.date
+  })
+  return data
+}
+
+//Vervang het jaartal door de juiste dateRange
+function changeDateRange(){
+  data.map(result => {
+	if (result.dateRange > 1849 && result.dateRange < 1900) {
+		result.dateRange = result.dateRange.replace(result.dateRange, '1850 - 1899')
+	}
+
+	if (result.dateRange > 1899 && result.dateRange < 1950) {
+		result.dateRange = result.dateRange.replace(result.dateRange, '1900 - 1949')
+	}
+
+	if (result.dateRange > 1949 && result.dateRange < 2000) {
+		result.dateRange = result.dateRange.replace(result.dateRange, '1950 - 1999')
+	}
+
+	if (result.dateRange > 1999) {
+		result.dateRange = result.dateRange.replace(result.dateRange, '2000 en later')
+	}
+  })
+  return data
+}
+```
+
+Toen dit gelukt was, heb ik de opties in het form veranderd naar de dateRange. Wat wel een probleem hiervan was, was dat ik alle dateRanges terugkreeg, dus ik kreeg alle opties (nu 10 door limiet) in mijn form maar wel veel met dezelfde dataRange. Hierom wilde ik met nest gaan werken, maar eerst wilde ik de filterfunctie überhaupt werkend krijgen. 
+
+Vervolgens ben ik weer verder gegaan met de selectionChanged functie. Allereerst moest ik mijn `let newArray` buiten de if statement schrijven. Daarnaast wilde ik dat de plotImages() functie opnieuw werd aangeroepen, zodat de images opnieuw geplot zouden worden. 
+
+```javascript
+//This function will change the graph when the user selects another variable
+function selectionChanged() {
+  //'this' refers to the form element!
+  console.log("Changing graph to reflect this variable", this.value)
+	let year = this.value;
+	console.log('year', year)
+
+	let newArray;
+
+	console.log('this', this)
+	if (year == '1950 - 1999') {
+		console.log("Gelukt")
+		newArray = data.filter(result => {
+			return result.date < 1920
+		})
+	}
+
+	//newArray = data;
+	newArray = plotImages()
+	data = newArray;
+
+	console.log('newArray: ', newArray)
+
+	return newArray;
+
+}
+```
+
+Ik dacht dat het moest zoals hierboven, maar het werkte steeds niet. Roy en Wiebe hebben meegekeken en hebben mij geholpen, ze zeiden allereerst dat ik newArray wel moest meegeven in de functie, dus: `newArray = plotImages(newArray)`. 
+
+Hierdoor is het uiteindelijk wel gelukt om het in mijn console te krijgen. Wanneer ik dan de optie veranderde, kreeg ik in de newArray minder objecten terug. De vervolgstap was om ervoor te zorgen dat dit ook op de kaart kwam te staan. Hier heb ik veel mee gepuzzeld, maar kwam ik écht niet uit. Uiteindelijk heb ik hulp aan Laurens gevraagd. Hij had mij de tip gegeven om mijn selectie en de data in een variabele op te slaan, wanneer je dit namelijk console logt kun je zien wat er met enter en exit gebeurd. 
+
+```javascript
+let images = g
+      .selectAll('imageDiv')
+      .data(plottableImages)
+
+console.log('images', images)
+```
+
+Hierdoor kwam ik erachter dat de nieuwe 4 (van newArray) wel bij enter kwamen, maar er werd niks geëxit. Ook gaf Laurens mij de tip om te schetsen, dit gaf me extra inzichten. Ik snapte nu in ieder geval dat de .exit().remove() niet werkte, alleen had ik verder geen idee waarom. 
+
+Omdat ik wist dat ik uiteindelijk de data toch moest nesten, ben ik hiermee begonnen. Ik heb de data getransformeerd en genest op dateRange, deze code heb ik van Laurens. 
+
+```javascript
+//code van Laurens, https://beta.vizhub.com/Razpudding/2e039bf6e39a421180741285a8f735a3?edit=files&file=index.js
+//Nest the data per date
+function transformData(source){
+  let transformed = d3.nest()
+  	.key(function(d) { return d.dateRange; })
+		.entries(source);
+  transformed.forEach(yearRange => {
+    yearRange.amount = yearRange.values.length
+  })
+  return transformed
+}
+```
+
+Vervolgens kreeg ik allemaal errors bij het plotten van mijn images, omdat mijn data er nu anders uitzag en anders genest was. Eerst wilde ik het zo oplossen:
+
+```javascript
+images
+	.attr('xlink:href', d => d.values.img)
+	.attr('class', 'images')
+	.attr('x', function(d) {
+		return projection([d.values.long, d.values.lat])[0]
+	})
+		.attr('y', function(d) {
+		return projection([d.values.long, d.values.lat])[1]
+	})
+	.on("mouseover", d => showDetails(d))
+	.on("mouseout", hideDetails)
+```
+
+De data zat nu genest binnen de values, maar dit werkte niet. Vervolgens heeft Robert me geholpen, hij zei dat ik nu de geneste data gebruik, terwijl ik eigenlijk de niet-geneste data moest gebruiken. Deze heb ik in een andere variabele meegegeven, waardoor het nu wel weer gewoon werkte. 
+
+Daarna ben ik weer verder gegaan met mijn enter update exit pattern. Ik kwam er gewoon echt niet uit, het enige wat ik wel wist was dat mijn `.exit().remove()` niet werkte. Robert heeft me geholpen en uiteindelijk bleek gewoon dat ik het verkeerde verwijderde. Mijn remove stond op de images:
+
+```javascript
+let images = g
+      .selectAll('imageDiv')
+      .data(plottableImages)
+
+console.log('images', images)
+```
+
+Alleen de imageDiv (bij .selectAll) bestaat helemaal niet, daarom werd er niks verwijderd. Nu ziet mijn exit code er als volgt uit:
+
+```javascript
+//exit
+   g.selectAll('image').remove();
+```
+
+Nu dit gelukt is, hoef ik alleen nog maar mijn selectionChanged() functie aan te passen zodat alles werkt:
+
+```javascript
+//This function will change the graph when the user selects another variable
+function selectionChanged() {
+  //'this' refers to the form element!
+  console.log("Changing graph to reflect this variable", this.value)
+	let year = this.value;
+	console.log('year', year)
+
+	console.log('dataSelection', data)
+
+	let newArray;
+
+	console.log('this', this)
+	if (year == '1850 - 1899') {
+		newArray = data.filter(result => {
+			return result.dateRange == '1850 - 1899'
+		})
+	}
+
+	if (year == '1900 - 1949') {
+		newArray = data.filter(result => {
+			return result.dateRange == '1900 - 1949'
+		})
+	}
+
+	if (year == '1950 - 1999') {
+		newArray = data.filter(result => {
+			return result.dateRange == '1950 - 1999'
+		})
+	}
+
+	if (year == '2000 en later') {
+		newArray = data.filter(result => {
+			return result.dateRange == '2000 en later'
+		})
+	}
+
+	plotImages(newArray)
+
+	console.log('newArray: ', newArray)
+
+	return newArray;
+
+}
+```
+
+Ik twijfelde of mijn enter, update, exit pattern eigenlijk wel goed was. Nu verwijder ik namelijk alles eerst en worden er daarna weer nieuwe elementen aangemaakt. Dit heb ik even aan Laurens gevraagd, eigenlijk was de oplossing heel simpel, mijn let images zag er als volgt uit: 
+
+```javascript
+let images = g
+      .selectAll('imageDiv')
+      .data(plottableImages)
+```
+
+Alleen deze `imageDiv` bestond helemaal niet, ik moest dit alleen veranderen naar `.selectAll('.images')` en dan werkte het. 
+
+## Stap 4: bij default optie 'alle jaren'
+Wat mijn volgende probleem was, was dat standaard de eerste optie werd laten zien in de dropdown. Hierdoor staat er 1850 - 1900 aan het begin, terwijl op de kaart juist de foto's uit alle jaren te zien zijn. Hier ben ik heel lang mee bezig geweest en heb geprobeerd om dit op te lossen. 
+
+Mijn eerste idee was op een extra optie toe te voegen, maar dit lukte niet. 
+```javascript
+const form = d3.select('form')
+    .attr('value', d => d.key)
+    .text('Alle jaren', d => d.key)
+``` 
+
+Ook heb ik geprobeerd om de komma door een '+' te vervangen, maar dan kreeg ik 'Alle jaren1900 - 1950'. Hier heb ik even mee gespeeld, maar ik kwam er echt niet uit. Wel had ik bedacht dat het kwam doordat de values de d => d.key zijn en dit zijn er 4. Er komen dus hoe dan ook 4 waardes uit. 
+
+Daarna heb ik geprobeerd om in mijn html bestand de optie toe te voegen
+```html
+<form>
+  <select class="select-css">
+    <option selected> Alle jaren</option>
+  </select>
+</form>
+```
+
+Dit lukte wel, alleen wanneer ik vervolgens mijn javascript ging aanpassen werkte het weer niet. Dan kwam er bijvoorbeeld vier keer 'Alle jaren' te staan, of stonden wel de jaartallen in maar werd de eerste optie (1850 - 1900) overschreven door 'Alle jaren'. Hier heb ik lang mee gepuzzeld maar ben er uiteindelijk niet uitgekomen. 
+
+Ook dit heb ik aan Laurens gevraagd. Uiteindelijk hebben we in de `transformData()` functie een nieuwe key gepusht met 'Alle jaren'. 
+
+```javascript
+//Nest the data per dateRange
+function transformData(source){
+  let transformed = d3.nest()
+  	.key(function(d) { return d.dateRange; })
+	.entries(source);
+  transformed.push({ key: "Alle jaren", values: source, })
+  transformed.forEach(yearRange => {
+    yearRange.amount = yearRange.values.length
+  })
+  return transformed
+}
+```
+
+Deze data werd gelijk in de opties toegevoegd, alleen moest ik er nog voor zorgen dat alle foto's ook kwamen wanneer deze optie werd aangeklikt. Eerst ging ik heel moeilijk denken, de data moest namelijk wel de gefilterde data zijn die op key gesorteerd was (dacht ik). Zo kwam ik er niet uit:
+
+```javascript
+if (year == 'Alle jaren') {
+	pNumber.text('Aantal fotos: ' + filteredData[4].amount)
+	newArray = filteredData.filter(result => {
+		let test = result.key == 'Alle jaren'
+		console.log('result', test)
+		return result.key == 'Alle jaren'
+	})
+}
+```
+
+Uiteindelijk had ik bedacht dat ik ook gewoon alle results kon returnen, dus op dezelfde manier als bij de andere if statements. 
+
+```javascript
+if (year == '2000 en later') {
+	pNumber.text('Aantal fotos: ' + filteredData[3].amount)
+	newArray = data.filter(result => {
+		return result.dateRange == '2000 en later'
+	})
+}
+
+if (year == 'Alle jaren') {
+	pNumber.text('Aantal fotos: ' + filteredData[4].amount)
+		newArray = data.filter(result => {
+			return result
+	})
+}
+```
+
+Vervolgens had ik nog het probleem dat er bij default de eerste optie komt te staan, en dit was nu '1850 - 1900' in plaats van 'Alle jaren'. Ik heb veel gezocht op het internet over hoe ik dit kan fixen in javascript, dat je de optie bij default selected maakt. Bijvoorbeeld met zulke voorbeelden:
+
+```javascript
+document.getElementById("mySelect").selectedIndex = "2";
+```
+```javascript
+document.getElementById("orange").selected = true;
+```
+
+Dit lukte alleen steeds niet, dus uiteindelijk heb ik toch maar bedacht om een deel van mijn form in html te zetten:
+
+```html
+<form>
+      <select class="select-css">
+        <option></option>
+        <option></option>
+        <option></option>
+        <option></option>
+        <option selected></option>
+      </select>
+</form>
+```
