@@ -246,7 +246,7 @@ function hideDetails() {
 }
 ```
 
-Vandaag ben ik begonnen met mijn code verder schrijven. Zo heb ik er nu voor gezorgd dat wanneer je over de plaatjes hovert, je naast de titel ook het plaatje groot ziet. Mijn functies voor het hoveren zien er nu als volgt uit:
+Naast de titel wilde ik ook dat je het plaatje groot ziet en de plaatsnaam en het land. Mijn functies voor het hoveren zien er nu als volgt uit:
 
 ```javascript
 function showDetails(d) {
@@ -261,6 +261,7 @@ function showDetails(d) {
       .append("img")
   	.attr('src', d.img)
   	.attr('class', 'DetailsImg')
+        .text('Plaats: ' + d.placeName + ", " + d.landLabel);
 }
 
 function hideDetails() {  
