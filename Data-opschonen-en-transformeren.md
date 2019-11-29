@@ -67,7 +67,8 @@ function changeDateRange(){
 ```
 
 De laatste functie nest de data. Ik had eerst namelijk in mijn form de options als dateRange gezet, maar dan krijg je alles te zien. Dus als je 20 objecten hebt, krijg je 20 opties in de dropdown. Dit was niet wat ik wilde, dus ben ik het gaan nesten per dateRange. Vervolgens maak ik ook nog een key met amount aan, waarbinnen staat hoeveel objecten er binnen deze dateRange vallen. 
-Naast nesten per dateRange, voeg ik ook nog een nieuwe key toe dat heet 'Alle jaren'. Hierbinnen zeg ik dat alle objecten hieronder vallen. 
+
+Naast nesten per dateRange, voeg ik ook nog een nieuwe key toe dat heet 'Alle jaren'. Hierbinnen zeg ik dat alle objecten hieronder vallen. Ook gebruik ik `.sortKeys(d3.ascending)`, waardoor de jaren oplopen van laag naar hoog. 
 
 ```javascript
 //Code grotendeels van Laurens, https://beta.vizhub.com/Razpudding/2e039bf6e39a421180741285a8f735a3?edit=files&file=index.js
