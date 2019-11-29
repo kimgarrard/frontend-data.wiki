@@ -92,4 +92,5 @@ function transformData(source){
 
 ## Uiteindelijke data
 Mijn data ziet er nu in mijn console.log als volgt uit:
+
 <img width="499" alt="DataConsole" src="https://user-images.githubusercontent.com/43337685/69813223-0a40d400-11f2-11ea-905d-bccffe9171eb.png">
