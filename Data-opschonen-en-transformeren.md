@@ -1,6 +1,6 @@
 Mijn data schoon ik ook op en transformeer ik, zodat ik het goed kan gebruiken voor mijn visualisatie. Dit doe ik aan de hand van verschillende functies. 
 
-De eerste functie haalt het nesten weg, eerst waren alle keys weer onderverdeeld en moest je over .value achter zetten om de waarde op te halen. Door deze code hoeft dat niet meer. 
+De eerste functie haalt het nesten weg, eerst waren alle keys weer onderverdeeld en moest je overal .value achter zetten om de waarde op te halen. Door deze code hoeft dat niet meer. 
 
 ```javascript
 //Code van Laurens
