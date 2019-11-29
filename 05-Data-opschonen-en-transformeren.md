@@ -1,5 +1,6 @@
 Mijn data schoon ik ook op en transformeer ik, zodat ik het goed kan gebruiken voor mijn visualisatie. Dit doe ik aan de hand van verschillende functies. 
 
+## Clean data
 De eerste functie haalt het nesten weg, eerst waren alle keys weer onderverdeeld en moest je overal .value achter zetten om de waarde op te halen. Door deze code hoeft dat niet meer. 
 
 ```javascript
@@ -15,6 +16,7 @@ function cleanData(data){
 }
 ```
 
+## Image met https
 De tweede functie vervangt voor alle images de http met https, anders kunnen de afbeeldingen niet worden weergegeven. Dit doe ik aan de hand van `.replace`
 
 ```javascript
@@ -27,6 +29,7 @@ function changeImageURL(results){
 }
 ```
 
+## Jaartal in nieuwe key
 De derde functie 'dupliceert' als het ware de jaartallen in een nieuwe key, genaamd dateRange. Nu heb ik dus twee keys met hetzelfde jaartal. 
 
 ```javascript
@@ -39,6 +42,7 @@ function addDateRange(){
 }
 ```
 
+## Maak een range van het jaartal
 De volgende functie verandert de dateRange, van een exact jaartal naar een range waar deze binnenvalt. Dit doe ik zodat ik hier straks op kan filteren. 
 
 ```javascript
@@ -66,6 +70,7 @@ function changeDateRange(){
 }
 ```
 
+## Data transformeren door nesten
 De laatste functie nest de data. Ik had eerst namelijk in mijn form de options als dateRange gezet, maar dan krijg je alles te zien. Dus als je 20 objecten hebt, krijg je 20 opties in de dropdown. Dit was niet wat ik wilde, dus ben ik het gaan nesten per dateRange. Vervolgens maak ik ook nog een key met amount aan, waarbinnen staat hoeveel objecten er binnen deze dateRange vallen. 
 
 Naast nesten per dateRange, voeg ik ook nog een nieuwe key toe dat heet 'Alle jaren'. Hierbinnen zeg ik dat alle objecten hieronder vallen. Ook gebruik ik `.sortKeys(d3.ascending)`, waardoor de jaren oplopen van laag naar hoog. 
@@ -84,3 +89,6 @@ function transformData(source){
   return transformed
 }
 ```
+
+## Uiteindelijke data
+Mijn data ziet er nu in mijn console.log als volgt uit:
